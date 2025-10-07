@@ -6,8 +6,11 @@ if (!isset($_SESSION['customer_logged_in']) || $_SESSION['customer_logged_in'] !
     exit();
 }
 ?>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kokobap - Customer Dashboard</title>
     <link rel="stylesheet" href="assets/css/custom.css">
     <style>
@@ -16,6 +19,7 @@ if (!isset($_SESSION['customer_logged_in']) || $_SESSION['customer_logged_in'] !
             max-width: 1200px;
             margin: 0 auto;
         }
+        
         .welcome-section {
             background: #fff;
             padding: 30px;
@@ -24,12 +28,14 @@ if (!isset($_SESSION['customer_logged_in']) || $_SESSION['customer_logged_in'] !
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             text-align: center;
         }
+        
         .dashboard-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
             margin-top: 30px;
         }
+        
         .dashboard-card {
             background: #fff;
             padding: 25px;
@@ -37,10 +43,12 @@ if (!isset($_SESSION['customer_logged_in']) || $_SESSION['customer_logged_in'] !
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             text-align: center;
         }
+        
         .dashboard-card h3 {
             color: #d44521;
             margin-bottom: 15px;
         }
+        
         .btn-primary {
             background: #d44521;
             color: white;
@@ -52,8 +60,34 @@ if (!isset($_SESSION['customer_logged_in']) || $_SESSION['customer_logged_in'] !
             margin: 10px;
             transition: background 0.3s;
         }
+        
         .btn-primary:hover {
             background: #a83218;
+        }
+        
+        /* Mobile responsive breakpoints */
+        @media (max-width: 768px) {
+            .customer-dashboard {
+                padding: 20px 15px;
+            }
+            
+            .welcome-section {
+                padding: 20px;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .welcome-section h1 {
+                font-size: 1.5rem;
+            }
+            
+            .dashboard-card {
+                padding: 20px;
+            }
         }
     </style>
 </head>

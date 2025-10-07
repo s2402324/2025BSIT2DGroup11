@@ -10,6 +10,7 @@ if (!isset($_SESSION['customer_logged_in']) || $_SESSION['customer_logged_in'] !
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart - Kokobap</title>
     <link rel="stylesheet" href="assets/css/custom.css">
 </head>
@@ -118,6 +119,9 @@ function removeItem(index) {
     loadCart();
 }
 
+function checkout() {
+    alert('Checkout functionality is coming soon!');
+}
 
 document.addEventListener('DOMContentLoaded', loadCart);
 </script>

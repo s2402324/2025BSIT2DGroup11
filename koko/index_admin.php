@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-
 if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
     header("Location: admin_login.php");
     exit();
@@ -9,16 +8,22 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
 
 $admin_name = $_SESSION['admin_name'] ?? 'Administrator';
 ?>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <!-- Added viewport meta tag for mobile responsiveness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - Kokobap</title>
     <link rel="stylesheet" href="assets/css/custom.css">
     <style>
+        /* Added mobile-first responsive styles */
         .admin-dashboard {
             padding: 40px 20px;
             max-width: 1200px;
             margin: 0 auto;
         }
+        
         .welcome-section {
             background: #fff;
             padding: 30px;
@@ -26,12 +31,14 @@ $admin_name = $_SESSION['admin_name'] ?? 'Administrator';
             margin-bottom: 30px;
             border: 2px solid #d44521;
         }
+        
         .dashboard-stats {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 20px;
             margin-bottom: 30px;
         }
+        
         .stat-card {
             background: #fff;
             padding: 25px;
@@ -39,28 +46,35 @@ $admin_name = $_SESSION['admin_name'] ?? 'Administrator';
             border: 2px solid #d44521;
             text-align: center;
         }
+        
         .stat-number {
             font-size: 2.5em;
             font-weight: bold;
             color: #d44521;
             margin-bottom: 10px;
         }
+        
         .recent-orders {
             background: #fff;
             padding: 30px;
             border-radius: 10px;
             border: 2px solid #d44521;
         }
+        
         .order-item {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             padding: 15px;
             border-bottom: 1px solid #eee;
         }
+        
         .order-item:last-child {
             border-bottom: none;
         }
+        
         .logout-btn {
             background: #d44521;
             color: white;
@@ -71,8 +85,43 @@ $admin_name = $_SESSION['admin_name'] ?? 'Administrator';
             text-decoration: none;
             display: inline-block;
         }
+        
         .logout-btn:hover {
             background: #a83218;
+        }
+        
+        /* Mobile responsive breakpoints */
+        @media (max-width: 768px) {
+            .admin-dashboard {
+                padding: 20px 15px;
+            }
+            
+            .welcome-section {
+                padding: 20px;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-number {
+                font-size: 2em;
+            }
+            
+            .recent-orders {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .welcome-section h1 {
+                font-size: 1.5rem;
+            }
+            
+            .order-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
     </style>
 </head>

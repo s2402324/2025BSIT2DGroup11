@@ -2,95 +2,48 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Kokobap Login</title>
+  <!-- Added viewport meta tag for mobile responsiveness -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kokobap Register</title>
 <?php include 'visuals/returnlogin.php'; ?>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Permanent+Marker&display=swap');
+    
+    /* Added mobile-first responsive styles */
+    * {
+      box-sizing: border-box;
+    }
+    
     body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100px;
-      margin: 0;
-      background: solid;
+      background-color: #f1e6da;
       background-image: url("WEB_KOKOBAP/pics/SUSHIBG.jpg");
-      font-family: 'Montserrat', sans-serif;
-      color: var(--black);
-      text-align: center;
-      margin: 100px;
-    }
-    .login-container {
-      background: #fff; 
-      padding: 40px 30px;
-      border: 2px solid #d44521; 
-      border-radius: 10px;       
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 20px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      font-family: 'Montserrat', sans-serif;
     }
     
-    
-    
-    .login-container img.logo {
-      width: 180px;
-      height: auto;
-      margin-bottom: 20px;
-    }
-    .login-btn {
-      width: 220px;
-      padding: 14px 0;
-      background: #d44521; 
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .login-btn:hover {
-      background: #a83218;
-    }
-    .register-link {
-      margin-top: 10px;
-      font-size: 13px;
-    }
-    .register-link a {
-      color: #d44521;
-      text-decoration: none;
-    }
-    .register-link a:hover {
-      text-decoration: underline;
-    }
-    
-        body {
-    background-color: #f1e6da;
-    display: 
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-}
     .register-container {
       background-color: white;
       padding: 30px;
-      border: 2px solid black;
+      border: 2px solid #d44521;
       border-radius: 12px;
-      width: 420px;
+      width: 100%;
+      max-width: 450px;
       text-align: center;
-      justify-content: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     }
 
     h1 {
-      font-size: 32px;
+      font-family: 'Permanent Marker', 'Montserrat', sans-serif;
+      color: #da5437;
+      font-size: clamp(1.5rem, 5vw, 2rem);
       margin-bottom: 20px;
       font-weight: 900;
       text-transform: uppercase;
@@ -111,69 +64,55 @@
     }
 
     input {
-      background-color: #ffffffff;
-      border: 1px solid black;;
+      background-color: #fff;
+      border: 1px solid #d44521;
       padding: 12px;
       border-radius: 25px;
       font-size: 14px;
-      width: 400px;
+      width: 100%;
       outline: none;
     }
-
     
     input::placeholder {
       color: gray;
       font-size: 13px;
     }
 
-    .password-note {
-      font-size: 11px;
-      color: red;
-    }
-
-    .color-selection {
-      margin: 10px 0;
-    }
-
-    
-    .color-boxes {
-      display: flex;
-      gap: 8px;
-    }
-
-    .color-box {
-      width: 20px;
-      height: 20px;
-      cursor: pointer;
-      border: 1px solid black;
-    }
-
     .btn-submit {
       margin-top: 15px;
       background-color: #d44521;
-      color: white ;
+      color: white;
       border: none;
       padding: 12px;
       border-radius: 25px;
       font-weight: bold;
-  
+      cursor: pointer;
+      transition: background 0.3s;
     }
 
     .btn-submit:hover {
-      background-color: #f17b5dff;
-      color: #d44521;
+      background-color: #a83218;
     }
-
-    h1{
-         font-family: 'Permanent Marker', 'Montserrat', sans-serif;
-        color: #da5437;
+    
+    /* Mobile responsive breakpoints */
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+      
+      .register-container {
+        padding: 20px;
+      }
+      
+      input {
+        font-size: 16px; /* Prevents zoom on iOS */
+      }
     }
   </style>
 </head>
 <body>
-
-  
- <div class="register-container">
+ 
+  <div class="register-container">
     <h1>Create Account</h1>
     <form action="register_process.php" method="POST">
       <div>
@@ -204,12 +143,10 @@
         <label for="password">Password</label>
         <input type="password" id="password" name="password" placeholder="Have at least 8 characters" required>
       </div>
-
       
       <button type="submit" class="btn-submit">Create</button>
     </form>
   </div>
-
 
 </body>
 </html>

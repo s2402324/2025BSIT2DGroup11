@@ -11,6 +11,8 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <!-- Added viewport meta tag for mobile responsiveness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Management - Kokobap</title>
     <link rel="stylesheet" href="assets/css/custom.css">
     <style>
@@ -19,16 +21,22 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
             max-width: 1200px;
             margin: 0 auto;
         }
+        
         .orders-header {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
             margin-bottom: 30px;
         }
+        
         .filter-buttons {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
         }
+        
         .filter-btn {
             padding: 10px 20px;
             border: 2px solid #d44521;
@@ -36,54 +44,104 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
             color: #d44521;
             border-radius: 5px;
             cursor: pointer;
+            font-size: 14px;
         }
+        
         .filter-btn.active {
             background: #d44521;
             color: white;
         }
+        
         .orders-container {
             background: white;
             border-radius: 10px;
             border: 2px solid #d44521;
             overflow: hidden;
         }
+        
         .order-card {
             padding: 20px;
             border-bottom: 1px solid #eee;
         }
+        
         .order-card:last-child {
             border-bottom: none;
         }
+        
         .order-header {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
             margin-bottom: 15px;
         }
+        
         .order-items {
             margin: 15px 0;
             padding: 15px;
             background: #f8f9fa;
             border-radius: 5px;
         }
+        
         .status-btn {
             padding: 8px 16px;
             border: none;
             border-radius: 5px;
             cursor: pointer;
             font-weight: bold;
+            font-size: 14px;
         }
+        
         .status-pending {
             background: #ffc107;
             color: #000;
         }
+        
         .status-completed {
             background: #28a745;
             color: white;
         }
+        
         .status-cancelled {
             background: #dc3545;
             color: white;
+        }
+        
+        /* Mobile responsive breakpoints */
+        @media (max-width: 768px) {
+            .orders-page {
+                padding: 20px 15px;
+            }
+            
+            .orders-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .orders-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .order-card {
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .filter-btn {
+                flex: 1;
+                min-width: 100px;
+            }
         }
     </style>
 </head>

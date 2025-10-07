@@ -1,5 +1,8 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - Kokobap</title>
     <link rel="stylesheet" href="assets/css/custom.css">
 </head>
@@ -30,6 +33,9 @@
                         <li>Traditional Korean recipes</li>
                         <li>Made to order for maximum freshness</li>
                         <li>Affordable prices for students and families</li>
+                         Added more features for better content 
+                        <li>Friendly and welcoming atmosphere</li>
+                        <li>Quick service for busy schedules</li>
                     </ul>
                 </div>
                 <div class="story-image">
